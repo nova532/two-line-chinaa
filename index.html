@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2wolinestory — iPhones & Samsung | Entrega 2–5 dias</title>
+  <meta name="description" content="2wolinestory — Loja de smartphones importados (iPhone & Samsung). Entrega rápida 2–5 dias em Moçambique. Pagamentos: M-Pesa, eMola, Transferência. Atendimento via WhatsApp." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://2wolinestory.co.mz/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2wo Line — iPhones & Samsung | Entrega 2–5 dias" />
+  <meta property="og:description" content="Loja de smartphones importados. Encomende pelo carrinho e finalize via WhatsApp ou pagamento local." />
+  <meta property="og:image" content="https://2wolinestory.co.mz/og-image.png" />
+  <meta property="og:url" content="https://2wolinestory.co.mz/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2wo Line — iPhones & Samsung" />
+  <meta name="twitter:description" content="Entrega 2–5 dias. Smartphones novos e Grade A com suporte local." />
+
+  <!-- Favicon SVG inline (fast) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%230b0f14'/%3E%3Cpath fill='%230ea5e9' d='M64 176h64a48 48 0 1 0 0-96H88a8 8 0 0 0 0 16h40a32 32 0 1 1 0 64H64a8 8 0 0 0 0 16Z'/%3E%3Ccircle cx='92' cy='84' r='10' fill='%2322d3ee'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind via CDN for rapid prototyping -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#e6f7ff', 100: '#ccefff', 200: '#99dfff', 300: '#66cfff', 400: '#33bfff',
+              500: '#0ea5e9', 600:'#0b84ba',700:'#096891',800:'#074c68',900:'#053245'
+            },
+            neon: '#22d3ee'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Preload important assets (replace URLs when deploying) -->
+  <link rel="preload" as="image" href="/images/hero-phone.jpg" />
+
+  <style>
+    /* Custom visuals on top of Tailwind for dramatic neon look */
+    :root{--bg:#0b0f14;--panel:#0e131a;--neon: #22d3ee}
+    html,body{height:100%;}
+    body{background:var(--bg);color:#e6eef6;-webkit-font-smoothing:antialiased}
+    .glass{backdrop-filter: blur(8px); background: rgba(6,8,12,0.45);}
+    .neon-ring{box-shadow: 0 0 18px rgba(34,211,238,0.12), 0 8px 40px rgba(14,165,233,0.06) inset;}
+    .glow{filter:drop-shadow(0 6px 20px rgba(34,211,238,0.12));}
+    .muted{color:#9aa4b2}
+    .card-border{border: 1px solid rgba(255,255,255,0.04)}
+    .btn-primary{background:linear-gradient(90deg,#06b6d4,#0ea5e9);color:#001219}
+    .btn-outline{border:1px solid rgba(255,255,255,0.06);color:inherit}
+
+    /* Accessibility helpers */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* Loader */
+    .lds-ellipsis{display:inline-block;position:relative;width:80px;height:24px}.lds-ellipsis div{position:absolute;top:8px;width:12px;height:12px;border-radius:50%;background:var(--neon);animation:lds-ellipsis 1.2s linear infinite}.lds-ellipsis div:nth-child(1){left:8px;animation-delay:0s}.lds-ellipsis div:nth-child(2){left:8px;animation-delay:.15s}.lds-ellipsis div:nth-child(3){left:32px;animation-delay:.3s}.lds-ellipsis div:nth-child(4){left:56px;animation-delay:.45s}@keyframes lds-ellipsis{0%{transform:scale(0)}50%{transform:scale(1)}100%{transform:scale(0)}}
+
+    /* Small visual tweaks */
+    .hero-video{opacity:0.28;filter:grayscale(.12) saturate(.9)}
+
+    /* Product-card */
+    .product-card {width: 100%;max-width: 300px;margin: 10px;border-radius: 12px;overflow: hidden;background: var(--panel);box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);}
+
+    /* Product-img */
+    .product-img {width: 100%;height: auto;object-fit: contain; display: block;transition: transform 0.3s ease;border-radius: 12px;}
+
+    /* Product-img:hover */
+    .product-img:hover {transform: scale(1.05);}
+
+    /* Form input styles fallback for non-Tailwind parts */
+    input[type=tel]::-webkit-outer-spin-button,input[type=tel]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    @media (max-width:640px){.hero-title{font-size:2rem}}
+  </style>
+
+  <!-- JSON-LD Structured Data for Organization and Product showcase -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Store",
+    "name":"2wo Line",
+    "url":"https://2wolinestory.co.mz/",
+    "telephone":"+258833869285",
+    "address":{"@type":"PostalAddress","addressCountry":"MZ"},
+    "openingHours":"Mo-Su 09:00-20:00",
+    "sameAs":["https://wa.me/258833869285"]
+  }
+  </script>
+
+</head>
+<body class="antialiased text-slate-100">
+  <!-- Top announcement bar -->
+  <div class="w-full bg-brand-600/10 text-sm text-slate-200 py-2">
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between">
+      <div class="flex items-center gap-3"> 
+        <span class="text-xs">Entrega 2–5 dias em Moçambique • Pagamentos: M‑Pesa, eMola, Transferência</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a class="underline decoration-brand-400 text-slate-200 text-xs" href="#suporte">Suporte</a>
+        <a class="text-xs" href="#cotacao">Peça uma cotação</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Navbar -->
+  <header class="sticky top-0 z-50 bg-[#0e131a]/90 backdrop-blur border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-brand-500 flex items-center justify-center neon-ring">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="text-white"><path stroke="currentColor" stroke-width="1.6" d="M7 7h6a5 5 0 1 1 0 10H5"/></svg>
+        </div>
+        <a href="#" class="font-extrabold tracking-tight text-xl">2wo <span class="text-brand-400">Line</span></a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Main Navigation">
+        <a href="#produtos" class="hover:text-white">Produtos</a>
+        <a href="#como-funciona" class="hover:text-white">Como funciona</a>
+        <a href="#logistica" class="hover:text-white">Logística</a>
+        <a href="#faq" class="hover:text-white">FAQ</a>
+        <a href="#cotacao" class="hover:text-white">Cotação</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="openCartBtn" aria-expanded="false" aria-controls="cartDrawer" class="relative inline-flex items-center gap-2 btn-primary px-4 py-2 rounded-2xl text-sm font-semibold">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="text-black"><path d="M6 6h15l-1.5 9h-12z" stroke="black" stroke-width="1.5"/></svg>
+          <span class="text-xs">Carrinho</span>
+          <span id="cartCount" class="absolute -top-2 -right-2 bg-neon text-black text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">0</span>
+        </button>
+        <a href="https://wa.me/258833869285" target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-2 border border-white/5 px-3 py-2 rounded-2xl btn-outline">WhatsApp</a>
+        <button id="themeToggle" class="ml-2 p-2 rounded-lg border border-white/6" title="Alternar tema">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section aria-label="Hero" class="max-w-7xl mx-auto px-4 pt-10 md:pt-16 pb-8">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div class="shine">
+          <h1 class="text-3xl md:text-5xl font-extrabold leading-tight hero-title">iPhones & Samsungs importados<br><span class="text-neon">Entrega 2–5 dias</span></h1>
+          <p class="mt-4 text-slate-300">Escolha o modelo, finalize pelo carrinho e receba em casa. Produtos com garantia de autenticidade e suporte dedicado.</p>
+          <div class="mt-6 flex items-center gap-3">
+            <a href="#produtos" class="px-5 py-3 rounded-2xl btn-primary font-semibold">Ver produtos</a>
+            <a href="#como-funciona" class="px-5 py-3 rounded-2xl border border-white/10 hover:bg-white/5">Como funciona</a>
+          </div>
+
+          <div class="mt-6 flex items-center gap-6 text-sm text-slate-400">
+            <div class="flex items-center gap-2"><span class="w-2 h-2 bg-neon rounded-full"></span>Entrega Express 2–5 dias</div>
+            <div class="flex items-center gap-2"><span class="w-2 h-2 bg-neon rounded-full"></span>Garantia e Suporte</div>
+            <div class="flex items-center gap-2"><span class="w-2 h-2 bg-neon rounded-full"></span>Pagamento Seguro</div>
+          </div>
+        </div>
+
+        <div class="relative">
+<div class="absolute -inset-6 rounded-3xl blur-2xl bg-brand-500/20"></div>
+<div class="relative bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-6 border border-white/10 neon-ring">
+<!-- Aqui agora é apenas um vídeo no lugar do grid de imagens -->
+<div class="rounded-2xl overflow-hidden">
+<video class="w-full h-[500px] object-cover rounded-2xl" autoplay muted loop controls>
+<source src="INTRO VD.mp4" type="video/mp4">
+Seu navegador não suporta vídeos HTML5.
+</video>
+</div>
+<p class="mt-4 text-center text-lg font-semibold text-slate-300">2wo Line</p>
+</div>
+</div>
+    </section>
+
+    <!-- Search + Filters -->
+    <section id="produtos" class="max-w-7xl mx-auto px-4">
+      <div class="glass rounded-2xl border border-white/10 p-4 md:p-5">
+        <div class="flex flex-col md:flex-row gap-3 md:items-end">
+          <div class="flex-1">
+            <label class="text-xs text-slate-400">Buscar</label>
+            <input id="searchInput" type="text" placeholder="Modelo, cor, armazenamento…" class="w-full mt-1 bg-slate-900/60 border border-white/10 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-400">Marca</label>
+            <select id="brandFilter" class="w-48 mt-1 bg-slate-900/60 border border-white/10 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-brand-500">
+              <option value="">Todas</option>
+              <option>Apple</option>
+              <option>Samsung</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400">Armazenamento</label>
+            <select id="storageFilter" class="w-48 mt-1 bg-slate-900/60 border border-white/10 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-brand-500">
+              <option value="">Todos</option>
+              <option>64GB</option>
+              <option>128GB</option>
+              <option>256GB</option>
+              <option>512GB</option>
+              <option>1TB</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400">Ordenar</label>
+            <select id="sortSelect" class="w-52 mt-1 bg-slate-900/60 border border-white/10 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-brand-500">
+              <option value="popular">Mais populares</option>
+              <option value="price-asc">Preço: menor → maior</option>
+              <option value="price-desc">Preço: maior → menor</option>
+              <option value="newest">Mais recentes</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de Produtos dinâmicos -->
+      <div id="productGrid" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+      <!-- Paginação simples -->
+      <div class="flex items-center justify-center gap-2 mt-8">
+        <button id="prevPage" class="px-4 py-2 rounded-xl border border-white/10 hover:bg-white/5">Anterior</button>
+        <span id="pageInfo" class="text-slate-400 text-sm"></span>
+        <button id="nextPage" class="px-4 py-2 rounded-xl border border-white/10 hover:bg-white/5">Próxima</button>
+      </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section id="como-funciona" class="max-w-7xl mx-auto px-4 pt-16">
+      <h2 class="text-center">Como funciona</h2>
+      <p class="text-center">Processo simples: escolha, finalize e receba. Abaixo um passo a passo detalhado.</p>
+      <div class="grid md:grid-cols-3 gap-5 mt-8">
+        <div class="glass rounded-2xl p-6 border border-white/10">
+          <h3 class="font-bold text-lg">1) Escolha & Adicione</h3>
+          <p class="text-slate-300 mt-2">Selecione o modelo desejado e adicione ao carrinho. Pode aplicar cupom e calcular a entrega.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 border border-white/10">
+          <h3 class="font-bold text-lg">2) Finalize o Pedido</h3>
+          <p class="text-slate-300 mt-2">Preencha os seus dados no checkout e confirme. Receberá um resumo no WhatsApp para validação.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 border border-white/10">
+          <h3 class="font-bold text-lg">3) Entrega 2–5 dias</h3>
+          <p class="text-slate-300 mt-2">Enviamos com parceiros de logística. Acompanhe o status pelo nosso suporte.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pagamento -->
+    <section id="pagamento" class="max-w-7xl mx-auto px-4 pt-16">
+      <div class="glass rounded-2xl p-6 border border-white/10">
+        <h3 class="font-bold text-xl">Formas de pagamento</h3>
+        <ul class="mt-3 grid md:grid-cols-4 gap-3 text-slate-300">
+          <li class="bg-slate-900/50 rounded-xl p-4">M‑Pesa</li>
+          <li class="bg-slate-900/50 rounded-xl p-4">eMola</li>
+          <li class="bg-slate-900/50 rounded-xl p-4">Transferência Bancária</li>
+        </ul>
+        <p class="text-slate-400 text-sm mt-3">Após finalizar, enviamos instruções de pagamento e confirmação do prazo de entrega (2–5 dias).</p>
+      </div>
+    </section>
+
+    <!-- FAQ Expandable -->
+    <section id="faq" class="max-w-7xl mx-auto px-4 pt-16 pb-12">
+      <h2 class="text-center">FAQ</h2>
+      <div class="grid md:grid-cols-2 gap-6 mt-6">
+        <div class="glass rounded-2xl p-6 border border-white/10">
+          <h4 class="font-semibold">Os produtos são novos?</h4>
+          <p class="text-slate-300 mt-1">Trabalhamos com aparelhos novos (selados) e <em>grade A</em> (como novos). A condição é indicada no cartão do produto.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 border border-white/10">
+          <h4 class="font-semibold">Qual o prazo de entrega?</h4>
+          <p class="text-slate-300 mt-1">Entre 2 e 5 dias úteis, dependendo da sua localização e disponibilidade em stock.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 border border-white/10">
+          <h4 class="font-semibold">Como acompanho meu pedido?</h4>
+          <p class="text-slate-300 mt-1">Enviamos todas as atualizações via WhatsApp e email usados na compra.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 border border-white/10">
+          <h4 class="font-semibold">Tem garantia?</h4>
+          <p class="text-slate-300 mt-1">Sim. Garantia de 6 meses para defeitos de fabricação, conforme termos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Depoimentos mais longos e logos parceiros -->
+    <section id="testimonials" class="max-w-7xl mx-auto px-4 pt-16 pb-8">
+      <h2 class="text-center">O que dizem nossos clientes</h2>
+      <div class="grid md:grid-cols-3 gap-6 mt-6">
+        <div class="glass rounded-2xl p-6 border border-white/10">
+          <p class="text-slate-300">"Comprei o iPhone 14 e chegou em 3 dias. Atendimento excelente e sem surpresas."</p>
+          <p class="mt-4 font-semibold">— Ana P.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 border border-white/10">
+          <p class="text-slate-300">"Transparência no preço e suporte ágil. Recomendo a 2wo Line celulares 100% confiaveis."</p>
+          <p class="mt-4 font-semibold">— Miguel T.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 border border-white/10">
+          <p class="text-slate-300">"Rastreamento perfeito e entrega rápida. Produto exatamente como anunciado."</p>
+          <p class="mt-4 font-semibold">— Lucia F.</p>
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-3 gap-4 items-center opacity-80">
+        <img src="/cliente/ana.jpg" alt="Parceiro 1" class="max-h-12 mx-auto">
+        <img src="/cliente/miguel.jpg" alt="Parceiro 2" class="max-h-12 mx-auto">
+        <img src="/cliente/Lucia.jpg" alt="Parceiro 3" class="max-h-12 mx-auto">
+      </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="suporte" class="border-t border-white/5 py-12 bg-darkpanel/80">
+      <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-6">
+        <div>
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-brand-500 flex items-center justify-center"></div>
+            <span class="font-bold">2wo Line</span>
+          </div>
+          <p class="text-slate-400 text-sm mt-2">Importação simplificada de smartphones premium. Entrega 2–5 dias em Moçambique.</p>
+        </div>
+        <div>
+          <h5 class="font-semibold mb-2">Contactos</h5>
+          <ul class="text-slate-300 text-sm space-y-1">
+            <li>WhatsApp: <a id="waLinkFooter" class="underline decoration-brand-400" href="#">+258 833 869 285</a></li>
+            <li>Email: <a class="underline decoration-brand-400" href="mail to:novadigitalj@gmail.com">novadigitalj@gmail.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-semibold mb-2">Termos</h5>
+          <ul class="text-slate-300 text-sm space-y-1">
+            <li><a href="#" onclick="openPolicy('terms')" class="underline decoration-brand-400">Termos de Serviço</a></li>
+            <li><a href="#" onclick="openPolicy('privacy')" class="underline decoration-brand-400">Política de Privacidade</a></li>
+            <li><a href="#" onclick="openPolicy('returns')" class="underline decoration-brand-400">Trocas & Devoluções</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 mt-10 text-center text-slate-400 text-sm">© 2025 2w0 line IPHONE e SAMSUNG IMPORTADOS— Todos os direitos reservados.</div>
+    </footer>
+  </main>
+
+  <!-- Cart Drawer (hidden by default) -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/60" onclick="toggleCart(false)"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-lg bg-slate-950 border-l border-white/10 flex flex-col">
+      <div class="p-4 border-b border-white/10 flex items-center justify-between">
+        <h2 class="font-bold text-lg">Seu carrinho</h2>
+        <button class="text-slate-300 hover:text-white" onclick="toggleCart(false)">Fechar</button>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-auto p-4 space-y-3"></div>
+      <div class="border-t border-white/10 p-4 space-y-3">
+        <div class="flex items-center justify-between text-sm text-slate-300">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">MZN 0</span>
+        </div>
+        <div class="flex items-center justify-between text-sm text-slate-300">
+          <span>Desconto</span>
+          <span id="cartDiscount">MZN 0</span>
+        </div>
+        <div class="flex items-center justify-between font-bold text-lg">
+          <span>Total</span>
+          <span id="cartTotal">MZN 0</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="couponInput" class="flex-1 bg-slate-900/60 border border-white/10 rounded-xl px-3 py-2" placeholder="Cupom (ex: BEMVINDO10)" />
+          <button id="applyCouponBtn" class="px-3 py-2 rounded-xl border border-white/10 hover:bg-white/5">Aplicar</button>
+        </div>
+        <button id="checkoutBtn" class="w-full mt-2 btn-primary rounded-2xl py-3 font-semibold">Finalizar pedido</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/70" onclick="toggleCheckout(false)"></div>
+    <div class="absolute inset-0 grid place-items-center p-4">
+      <div class="w-full max-w-3xl bg-slate-950 rounded-2xl border border-white/10">
+        <div class="p-5 border-b border-white/10 flex items-center justify-between">
+          <h3 class="font-bold text-xl">Checkout</h3>
+          <button class="text-slate-300 hover:text-white" onclick="toggleCheckout(false)">Fechar</button>
+        </div>
+        <div class="p-5 grid md:grid-cols-2 gap-5">
+          <form id="checkoutForm" class="space-y-3">
+            <div>
+              <label class="text-xs text-slate-400">Nome completo</label>
+              <input required name="name" class="w-full mt-1 bg-slate-900/60 border border-white/10 rounded-xl px-3 py-2" placeholder="Seu nome" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-400">Telefone (Moçambique)</label>
+              <input required name="phone" inputmode="numeric" pattern="^(?:\+?258)?\s?(8\d{8}|[28]\d{8})$" class="w-full mt-1 bg-slate-900/60 border border-white/10 rounded-xl px-3 py-2" placeholder="Ex: 84xxxxxxx" />
+              <p class="text-xs text-slate-500 mt-1">Aceita formato +25884xxxxxxx ou 84xxxxxxx. Só números.</p>
+            </div>
+            <div>
+              <label class="text-xs text-slate-400">Email (opcional)</label>
+              <input type="email" name="email" class="w-full mt-1 bg-slate-900/60 border border-white/10 rounded-xl px-3 py-2" placeholder="email@exemplo.com" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-400">Província / Cidade</label>
+              <input required name="city" class="w-full mt-1 bg-slate-900/60 border border-white/10 rounded-xl px-3 py-2" placeholder="Ex: Maputo / Matola" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-400">Endereço completo</label>
+              <textarea required name="address" rows="3" class="w-full mt-1 bg-slate-900/60 border border-white/10 rounded-xl px-3 py-2" placeholder="Rua, bairro, ponto de referência"></textarea>
+            </div>
+            <div>
+              <label class="text-xs text-slate-400">Método de pagamento</label>
+              <select required name="payment" class="w-full mt-1 bg-slate-900/60 border border-white/10 rounded-xl px-3 py-2">
+                <option value="M-Pesa">M‑Pesa</option>
+                <option value="eMola">eMola</option>
+                <option value="Transferência">Transferência Bancária</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-slate-400">Observações (opcional)</label>
+              <textarea name="notes" rows="2" class="w-full mt-1 bg-slate-900/60 border border-white/10 rounded-xl px-3 py-2" placeholder="Cor preferida, horário de entrega, etc."></textarea>
+            </div>
+            <div class="text-xs text-slate-400">Prazo estimado de entrega: <span class="text-white font-semibold">2–5 dias</span>.</div>
+          </form>
+
+          <div class="bg-slate-900/40 rounded-2xl border border-white/10 p-4">
+            <h4 class="font-semibold">Resumo</h4>
+            <div id="checkoutSummary" class="mt-2 text-sm space-y-2 max-h-64 overflow-auto"></div>
+            <div class="mt-3 text-sm flex items-center justify-between text-slate-300"><span>Subtotal</span><span id="coSubtotal">MZN 0</span></div>
+            <div class="text-sm flex items-center justify-between text-slate-300"><span>Entrega (estimado)</span><span id="coShipping">MZN 0</span></div>
+            <div class="text-sm flex items-center justify-between text-slate-300"><span>Desconto</span><span id="coDiscount">MZN 0</span></div>
+            <div class="mt-1 font-bold text-lg flex items-center justify-between"><span>Total</span><span id="coTotal">MZN 0</span></div>
+            <button id="submitOrderBtn" class="w-full mt-4 btn-primary rounded-2xl py-3 font-semibold">Confirmar & enviar pelo WhatsApp</button>
+            <p class="text-[11px] text-slate-500 mt-2">Ao confirmar, você concorda com nossos Termos e Política de Privacidade.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Policy Modal -->
+  <div id="policyModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/70" onclick="togglePolicy(false)"></div>
+    <div class="absolute inset-0 grid place-items-center p-4">
+      <div class="w-full max-w-3xl bg-slate-950 rounded-2xl border border-white/10 overflow-auto" style="max-height:90vh;">
+        <div class="p-5 border-b border-white/10 flex items-center justify-between">
+          <h3 id="policyTitle" class="font-bold text-xl">Política</h3>
+          <button class="text-slate-300 hover:text-white" onclick="togglePolicy(false)">Fechar</button>
+        </div>
+        <div id="policyContent" class="p-5 space-y-3 text-sm text-slate-300"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessibility: skip link -->
+  <a href="#produtos" class="sr-only">Pular para produtos</a>
+
+  <!-- Scripts: Data, State, UI -->
+  <script>
+  // ====== Configurações ======
+  const STORE = {
+    name: '2WO LINE STORY',
+    currency: 'MZN',
+    whatsapp: '+258833869285',
+    shipping: { base: 300, cityExtra: { 'Maputo': 0, 'Matola': 0 }, default: 500 }
+  };
+
+  // ====== Dados de Produtos (exemplos ampliados) ======
+  const PRODUCTS = [
+    { id:'ip14-256', brand:'Apple', model:'iPhone 14', storage:'256GB', color:'-', condition:'GRADE A+', price: 38000, rating: 4.8, images:['/IPHONE/IP 14/IP 14 128GB.jpg'], popular:true, createdAt:'2024-10-01' },
+    { id:'ipXS-256', brand:'Apple', model:'iPhone XS', storage:'256GB', color:'-', condition:'GRADE A+', price: 16800, rating: 4.7, images:['/IPHONE/IP- XS/IP XS 256GB.jpg'], popular:true, createdAt:'2023-12-10' },
+    { id:'ip14 PRO MAX -256', brand:'Apple', model:'iPhone 14 PRO MAX', storage:'256GB', color:'-', condition:'GRADE A+', price: 45500, rating: 4.9, images:['/IPHONE/IP 14 PRO MAX/IP 14 PRO MAX 256GB.jpg'], popular:true, createdAt:'2024-12-05' },
+    { id:'ip11p-128', brand:'Apple', model:'iPhone 11 ', storage:'128GB', color:'-', condition:'GRADE A+', price: 18700, rating: 5.0, images:['/IPHONE/IP- 11/IP 11 128 GB.jpg'], createdAt:'2025-01-15' },
+    { id:'s24-256', brand:'Samsung', model:'Galaxy S24', storage:'256GB', color:'Onyx Black', condition:'GRADE A+', price: 0, rating: 4.8, images:['/images/Galaxy S24.jpg'], popular:true, createdAt:'2024-11-08' },
+    { id:'s23-256', brand:'Samsung', model:'Galaxy S23', storage:'256GB', color:'Green', condition:'Grade A', price: 0, rating: 4.6, images:['/images/GALAXY S23.jpg'], createdAt:'2023-09-21' },
+    { id:'s24u-512', brand:'Samsung', model:'Galaxy S24 Ultra', storage:'512GB', color:'Titanium', condition:'GRADE A+', price: 0, rating: 4.9, images:['/images/Galaxy S24.jpg'], createdAt:'2025-02-10' },
+    { id:'ip12 PRO MAX-128', brand:'Apple', model:'iPhone 12 PRO MAX', storage:'128GB', color:'-', condition:'GRADE A+', price: 39800, rating: 4.5, images:['/IPHONE/IP- 12 PRO MAX/IP- 12 PRO MAX 128GB.jpg'], createdAt:'2022-10-10' },
+    { id:'ip7 Plus-128', brand:'Apple', model:'iPhone 7 Plus', storage:'128GB', color:'-', condition:'GRADE A+', price: 9000, rating: 4.8, images:['/IPHONE/IP-7PLUS/IP-7PLUS 128GB.jpg'], createdAt:'2024-10-02' },
+    { id:'s22-128', brand:'Samsung', model:'Galaxy S22', storage:'128GB', color:'Phantom Black', condition:'Grade A+', price: 0, rating: 4.5, images:['/images/GALAXY S22.jpg'], createdAt:'2022-05-01' },
+    { id:'ipXR-64', brand:'Apple', model:'iPhone XR', storage:'64GB', color:'-', condition:'GRADE A+', price: 15200, rating: 4.9, images:['/IPHONE/IP- Xr/IP- Xr 64.jpg'], createdAt:'2024-12-01' },
+    { id:'s23fe-256', brand:'Samsung', model:'Galaxy S23 FE', storage:'256GB', color:'Mint', condition:'GRADE A+', price: 0, rating: 4.4, images:['/images/GALAXY s23fe.jpg'], createdAt:'2023-11-01' },
+
+    // additional entries to make the dataset bigger
+    { id:'ip13 PRO MAX-128', brand:'Apple', model:'iPhone 13 PRO MAX', storage:'128GB', color:'-', condition:'GRADE A+', price: 38500, rating: 4.2, images:['/IPHONE/IP 13 PRO MAX/IP 13 PRO MAX 128GB.jpg'], createdAt:'2021-06-15' },
+    { id:'s21-128', brand:'Samsung', model:'Galaxy S21', storage:'128GB', color:'Gray', condition:'Grade A', price: 0, rating: 4.3, images:['/images/GALAXY S21.jpg'], createdAt:'2021-03-01' },
+    { id:'ip13-128', brand:'Apple', model:'iPhone 13', storage:'128GB', color:'-', condition:'GRADE A+', price: 29500, rating: 4.5, images:['/IPHONE/IP-13/IP-13 128GB.jpg'], createdAt:'2023-12-20' },
+    { id:'s20fe-128', brand:'Samsung', model:'Galaxy S20 FE', storage:'128GB', color:'Blue', condition:'Grade A', price: 0, rating: 4.1, images:['/images/Samsung Galaxy S20.jpg'], createdAt:'2020-10-15' },
+    { id:'ip8-128', brand:'Apple', model:'iPhone 8', storage:'128GB', color:'-', condition:'GRADE A+', price: 10000, rating: 4.2, images:['/IPHONE/IP-8/IP 8 128GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip14 PRO MAX-1TB', brand:'Apple', model:'iPhone 14 PRO MAX ', storage:'1TB', color:'-', condition:'GRADE A+', price: 49000, rating: 4.2, images:['/IPHONE/IP 14 PRO MAX/IP 14 PRO MAX 1TB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip11 PRO MAX-256', brand:'Apple', model:'iPhone 11 PRO MAX', storage:'256GB', color:'-', condition:'GRADE A+', price: 23000, rating: 4.2, images:['/IPHONE/IP- 11 PRO MAX/IP- 11 PRO MAX 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip15 PRO-256', brand:'Apple', model:'iPhone 15 PRO', storage:'256GB', color:'-', condition:'GRADE A+', price: 48000, rating: 4.2, images:['/IPHONE/IP- 15 Pro/IP- 15 Pro 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip8 Plus-64', brand:'Apple', model:'iPhone 8 Plus', storage:'64GB', color:'-', condition:'GRADE A+', price: 11800, rating: 4.2, images:['/IPHONE/IP-8 Plus/IP-8 Plus 64GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip13 PRO-128', brand:'Apple', model:'iPhone 13 PRO', storage:'128GB', color:'-', condition:'GRADE A+', price: 34500, rating: 4.2, images:['/IPHONE/IP 13 PRO/IP 13 PRO 128GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip7-32', brand:'Apple', model:'iPhone 7', storage:'32GB', color:'-', condition:'GRADE A+', price: 8500, rating: 4.2, images:['/IPHONE/IP- 7/IP- 7- 32GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip14 PRO-256', brand:'Apple', model:'iPhone 14 PRO', storage:'256GB', color:'-', condition:'GRADE A+', price: 44000, rating: 4.2, images:['/IPHONE/IP 14 PRO/IP 14 PRO 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ipXS MAX-256', brand:'Apple', model:'iPhone XS MAX 256', storage:'256GB', color:'-', condition:'GRADE A+', price: 18800, rating: 4.2, images:['/IPHONE/IP - XS MAX/IP-XS Max 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip15-512', brand:'Apple', model:'iPhone 15', storage:'512GB', color:'-', condition:'GRADE A+', price: 48200, rating: 4.2, images:['/IPHONE/IP 15/IP 15 512GB.jpg'], createdAt:'2021-06-15' },    
+    { id:'ipXS-512', brand:'Apple', model:'iPhone XS', storage:'512GB', color:'-', condition:'GRADE A+', price: 17500, rating: 4.2, images:['/IPHONE/IP- XS/IP XS 512GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip7 Plus-256', brand:'Apple', model:'iPhone 7 Plus', storage:'256GB', color:'-', condition:'GRADE A+', price: 9500, rating: 4.2, images:['/IPHONE/IP-7PLUS/IP 7PLUS 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip12 PRO-256', brand:'Apple', model:'iPhone 12 PRO', storage:'256GB', color:'-', condition:'GRADE A+', price: 26000, rating: 4.2, images:['/IPHONE/IP- 12 Pro/IP- 12 Pro 256.jpg'], createdAt:'2021-06-15' },
+    { id:'ipXR-256', brand:'Apple', model:'iPhone XR', storage:'256GB', color:'-', condition:'GRADE A+', price: 16200, rating: 4.2, images:['/IPHONE/IP- Xr/IP XR 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip12-256', brand:'Apple', model:'iPhone 12', storage:'256GB', color:'-', condition:'GRADE A+', price: 25000, rating: 4.2, images:['/IPHONE/IP- 12/IP- 12 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip15-512', brand:'Apple', model:'iPhone 15 PRO', storage:'512GB', color:'-', condition:'GRADE A+', price: 50000, rating: 4.2, images:['/IPHONE/IP- 15 Pro/IP- 15 Pro 1 TB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip13 PRO MAX-512', brand:'Apple', model:'iPhone 13 PRO MAX', storage:'512GB', color:'-', condition:'GRADE A+', price: 40500, rating: 4.2, images:['/IPHONE/IP 13 PRO MAX/IP 13 PRO MAX 512GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip8-64', brand:'Apple', model:'iPhone 8', storage:'64GB', color:'-', condition:'GRADE A+', price: 9500, rating: 4.2, images:['/IPHONE/IP-8/IP-8 64GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip13-256', brand:'Apple', model:'iPhone 13', storage:'256GB', color:'-', condition:'GRADE A+', price: 30100, rating: 4.2, images:['/IPHONE/IP-13/IP-13 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ipXS MAX-128', brand:'Apple', model:'iPhone XS MAX', storage:'128GB', color:'-', condition:'GRADE A+', price: 17500, rating: 4.2, images:['/IPHONE/IP - XS MAX/IP-XS Max 128GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip11-256', brand:'Apple', model:'iPhone 11', storage:'256GB', color:'-', condition:'GRADE A+', price: 19000, rating: 4.2, images:['/IPHONE/IP- 11/IP 256 GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip14 PRO-1TB', brand:'Apple', model:'iPhone 14 PRO', storage:'1TB', color:'-', condition:'GRADE A+', price: 48500, rating: 4.2, images:['/IPHONE/IP 14 PRO/IP 14 PRO 1TB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip11 PRO MAX-512', brand:'Apple', model:'iPhone 11 PRO MAX', storage:'512GB', color:'-', condition:'GRADE A+', price: 28500, rating: 4.2, images:['/IPHONE/IP- 11 PRO MAX/IP- 11 PRO MAX 512GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip15-256', brand:'Apple', model:'iPhone 15', storage:'256GB', color:'-', condition:'GRADE A+', price: 47500, rating: 4.2, images:['/IPHONE/IP 15/IP 15 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip13 PRO-256', brand:'Apple', model:'iPhone 13 PRO', storage:'256GB', color:'-', condition:'GRADE A+', price: 37300, rating: 4.2, images:['/IPHONE/IP 13 PRO/IP 13 PRO 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip7-128', brand:'Apple', model:'iPhone 7', storage:'128GB', color:'-', condition:'GRADE A+', price: 8600, rating: 4.2, images:['/IPHONE/IP- 7/IP- 7 128.jpg'], createdAt:'2021-06-15' },
+    { id:'ip11 PRO MAX-64', brand:'Apple', model:'iPhone 11 PRO MAX', storage:'64GB', color:'-', condition:'GRADE A+', price: 22000, rating: 4.2, images:['/IPHONE/IP- 11 PRO MAX/IP- 11 PRO MAX 64GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip15-128', brand:'Apple', model:'iPhone 15', storage:'128GB', color:'-', condition:'GRADE A+', price: 51500, rating: 4.2, images:['/IPHONE/IP 15/IP 15 128GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip12-128', brand:'Apple', model:'iPhone 12', storage:'128GB', color:'-', condition:'GRADE A+', price: 25500, rating: 4.2, images:['/IPHONE/IP- 12/IP- 12  128GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip8-256', brand:'Apple', model:'iPhone 8', storage:'256GB', color:'-', condition:'GRADE A+', price: 11500, rating: 4.2, images:['/IPHONE/IP-8/IP 8 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip14-128', brand:'Apple', model:'iPhone 14', storage:'128GB', color:'-', condition:'GRADE A+', price: 33000, rating: 4.2, images:['/IPHONE/IP 14/IP 14 128GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip11-64', brand:'Apple', model:'iPhone 11', storage:'64GB', color:'-', condition:'GRADE A+', price: 17800, rating: 4.2, images:['/IPHONE/IP- 11/IP- 11 64GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip14 PRO MAX-128', brand:'Apple', model:'iPhone 14 PRO MAX', storage:'128GB', color:'-', condition:'GRADE A+', price: 42500, rating: 4.2, images:['/IPHONE/IP 14 PRO MAX/IP 14 PRO MAX 128GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ipX-64', brand:'Apple', model:'iPhone X', storage:'64GB', color:'-', condition:'GRADE A+', price: 12800, rating: 4.2, images:['/IPHONE/IP-X/IP-X 64GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip15 PRO-128', brand:'Apple', model:'iPhone 15 PRO', storage:'128GB', color:'-', condition:'GRADE A+', price: 45500, rating: 4.2, images:['/IPHONE/IP- 15 Pro/IP- 15 Pro 128GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip12-64', brand:'Apple', model:'iPhone 12', storage:'64GB', color:'-', condition:'GRADE A+', price: 23000, rating: 4.2, images:['/IPHONE/IP- 12/IP- 12  64GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip11 PRO-256', brand:'Apple', model:'iPhone 11 PRO', storage:'256GB', color:'-', condition:'GRADE A+', price: 22300, rating: 4.2, images:['/IPHONE/IP- 11PRO/IP- 11 PRO MAX 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip15 PRO MAX-128', brand:'Apple', model:'iPhone 15 PRO MAX', storage:'128GB', color:'-', condition:'GRADE A+', price: 00, rating: 4.2, images:['/IPHONE/IP-15 PRO MAX/IP-15 PRO MAX 128GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip16 PRO MAX-128', brand:'Apple', model:'iPhone 16 PRO MAX', storage:'128GB', color:'-', condition:'GRADE A+', price: 00, rating: 4.2, images:['/IPHONE/IP 16 PRO MAX/IP 16 PRO MAX 128 GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip16-256', brand:'Apple', model:'iPhone 16', storage:'256GB', color:'-', condition:'GRADE A+', price: 00, rating: 4.2, images:['/IPHONE/IP- 16/IP- 16 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip14-512', brand:'Apple', model:'iPhone 14', storage:'512GB', color:'-', condition:'GRADE A+', price: 39500, rating: 4.2, images:['/IPHONE/IP 14/IP 14 512GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ipXS-64', brand:'Apple', model:'iPhone XS', storage:'64GB', color:'-', condition:'GRADE A+', price: 14500, rating: 4.2, images:['/IPHONE/IP- XS/IP XS 64GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip14 PRO MAX-512', brand:'Apple', model:'iPhone 14 PRO MAX', storage:'512GB', color:'-', condition:'GRADE A+', price: 47000, rating: 4.2, images:['/IPHONE/IP 14 PRO MAX/IP 14 PRO MAX 512GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip16 PRO-256', brand:'Apple', model:'iPhone 16 PRO', storage:'256GB', color:'-', condition:'GRADE A+', price: 00, rating: 4.2, images:['/IPHONE/IP- 16 PRO/IP- 16 PRO 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ipX-256', brand:'Apple', model:'iPhone X', storage:'256GB', color:'-', condition:'GRADE A+', price: 14800, rating: 4.2, images:['/IPHONE/IP-X/IP X 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip12 PRO MAX-512', brand:'Apple', model:'iPhone 12 PRO MAX', storage:'512GB', color:'-', condition:'GRADE A+', price: 38000, rating: 4.2, images:['/IPHONE/IP- 12 PRO MAX/IP- 12 PRO MAX 512GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip7-256', brand:'Apple', model:'iPhone 7', storage:'256GB', color:'-', condition:'GRADE A+', price: 9000, rating: 4.2, images:['/IPHONE/IP- 7/IP 7 - 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip11 PRO-64', brand:'Apple', model:'iPhone 11 PRO', storage:'64GB', color:'-', condition:'GRADE A+', price: 19700, rating: 4.2, images:['/IPHONE/IP- 11PRO/IP- 11PRO 64.jpg'], createdAt:'2021-06-15' },
+    { id:'ip16 PRO MAX-512', brand:'Apple', model:'iPhone 16 PRO MAX', storage:'512GB', color:'-', condition:'GRADE A+', price: 00, rating: 4.2, images:['/IPHONE/IP 16 PRO MAX/IP 16 PRO MAX 512 GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip16 PRO MAX- 1TB', brand:'Apple', model:'iPhone 16 PRO MAX', storage:'1TB', color:'-', condition:'GRADE A+', price: 00, rating: 4.2, images:['/IPHONE/IP 16 PRO MAX/IP 16 PRO MAX 1TB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip13 PRO MAX-256', brand:'Apple', model:'iPhone 13 PRO MAX', storage:'256GB', color:'-', condition:'GRADE A+', price: 40000, rating: 4.2, images:['IPHONE/IP 13 PRO MAX/IP 13 PRO MAX 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip13-512', brand:'Apple', model:'iPhone 13', storage:'512GB', color:'-', condition:'GRADE A+', price: 35500, rating: 4.2, images:['/IPHONE/IP-13/IP-13 512GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip12 PRO MAX-256', brand:'Apple', model:'iPhone 12 PRO MAX', storage:'256GB', color:'-', condition:'GRADE A+', price: 32800, rating: 4.2, images:['/IPHONE/IP- 12 PRO MAX/IP- 12 PRO MAX 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip14 PRO-512', brand:'Apple', model:'iPhone 14 PRO', storage:'512GB', color:'-', condition:'GRADE A+', price: 46000, rating: 4.2, images:['/IPHONE/IP 14 PRO/IP 14 PRO 512GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip12 PRO-512', brand:'Apple', model:'iPhone 12 PRO', storage:'512GB', color:'-', condition:'GRADE A+', price: 30000, rating: 4.2, images:['/IPHONE/IP- 12 Pro/IP- 12 Pro 512GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip12 PRO-128', brand:'Apple', model:'iPhone 12 PRO', storage:'128GB', color:'-', condition:'GRADE A+', price: 30500, rating: 4.2, images:['/IPHONE/IP- 12 Pro/IP- 12 Pro 128GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip8 Plus-128', brand:'Apple', model:'iPhone 8 Plus', storage:'128GB', color:'-', condition:'GRADE A+', price: 12100, rating: 4.2, images:['/IPHONE/IP-8 Plus/IP 8 PLUS 128GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip8 Plus-256', brand:'Apple', model:'iPhone 8 Plus', storage:'256GB', color:'-', condition:'GRADE A+', price: 12800, rating: 4.2, images:['/IPHONE/IP-8 Plus/IP 8 PLUS 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ipXS MAX-64', brand:'Apple', model:'iPhone XS MAX', storage:'64GB', color:'-', condition:'GRADE A+', price: 16800, rating: 4.2, images:['/IPHONE/IP - XS MAX/IP-XS Max 64GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ipXS-128', brand:'Apple', model:'iPhone XS', storage:'128GB', color:'-', condition:'GRADE A+', price: 15200, rating: 4.2, images:['/IPHONE/IP- XS/IP XS 126GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip13 PRO-512', brand:'Apple', model:'iPhone 13 PRO', storage:'512GB', color:'-', condition:'GRADE A+', price: 38500, rating: 4.2, images:['/IPHONE/IP 13 PRO/IP 13 PRO 512GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip15 PRO MAX-512', brand:'Apple', model:'iPhone 15 PRO MAX', storage:'512GB', color:'-', condition:'GRADE A+', price: 00, rating: 4.2, images:['/IPHONE/IP-15 PRO MAX/IP-15 PRO MAX 512GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip15 PRO MAX-256', brand:'Apple', model:'iPhone 15 PRO MAX', storage:'256GB', color:'-', condition:'GRADE A+', price: 00, rating: 4.2, images:['/IPHONE/IP-15 PRO MAX/IP-15 PRO MAX 256GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip16 PRO MAX-256', brand:'Apple', model:'iPhone 16 PRO MAX', storage:'256GB', color:'-', condition:'GRADE A+', price: 00, rating: 4.2, images:['/IPHONE/IP 16 PRO MAX/IP 16 PRO MAX 256 GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip13 PRO MAX-1TB', brand:'Apple', model:'iPhone 13 PRO MAX', storage:'1TB', color:'-', condition:'GRADE A+', price: 42500, rating: 4.2, images:['/IPHONE/IP 13 PRO MAX/IP 13 PRO MAX 1TB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip15 PRO MAX-1TB', brand:'Apple', model:'iPhone 15 PRO MAX', storage:'1TB', color:'-', condition:'GRADE A+', price: 00, rating: 4.2, images:['/IPHONE/IP-15 PRO MAX/IP-15 PRO MAX 1TB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip16 PRO-128', brand:'Apple', model:'iPhone 16 PRO', storage:'128GB', color:'-', condition:'GRADE A+', price: 00, rating: 4.2, images:['/IPHONE/IP- 16 PRO/IP- 16 PRO 128GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip16 PRO-512', brand:'Apple', model:'iPhone 16 PRO', storage:'512GB', color:'-', condition:'GRADE A+', price: 00, rating: 4.2, images:['/IPHONE/IP- 16 PRO/IP- 16 PRO 512GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip16 -512', brand:'Apple', model:'iPhone 16 ', storage:'512GB', color:'-', condition:'GRADE A+', price: 00, rating: 4.2, images:['/IPHONE/IP- 16/IP- 16 512GB.jpg'], createdAt:'2021-06-15' },
+    { id:'ip11 PRO-128', brand:'Apple', model:'iPhone 11 PRO', storage:'128GB', color:'-', condition:'GRADE A+', price: 20000, rating: 4.2, images:['/IPHONE/IP- 11PRO/IP- 11PRO 128.jpg'], createdAt:'2021-06-15' },
+    { id:'ipse2-64', brand:'Apple', model:'iPhone XS ', storage:'64GB', color:'-', condition:'Grade A', price: 14500, rating: 4.0, images:['/images/iPhone SE (2020, Gen 2) Skins - Full Colour _ Modern Oak.jpg'], createdAt:'2020-04-24' }
+  ];
+
+  // ====== Estado ======
+  const state = { query:'', brand:'', storage:'', sort:'popular', page:1, perPage: 8, coupon:null, cart: JSON.parse(localStorage.getItem('cart')||'[]') };
+
+  // ====== Util ======
+  const fmt = new Intl.NumberFormat('pt-MZ', { style:'currency', currency: STORE.currency });
+  function debounce(fn, d=250){ let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a), d); } }
+
+  // ====== Render Produtos ======
+  const grid = document.getElementById('productGrid');
+  function filterSortProducts(){
+    let list = PRODUCTS.filter(p => {
+      const text = `${p.brand} ${p.model} ${p.storage} ${p.color} ${p.condition}`.toLowerCase();
+      const okQ = state.query ? text.includes(state.query.toLowerCase()) : true;
+      const okB = state.brand ? p.brand===state.brand : true;
+      const okS = state.storage ? p.storage===state.storage : true;
+      return okQ && okB && okS;
+    });
+    switch(state.sort){
+      case 'price-asc': list.sort((a,b)=>a.price-b.price); break;
+      case 'price-desc': list.sort((a,b)=>b.price-a.price); break;
+      case 'newest': list.sort((a,b)=> new Date(b.createdAt)-new Date(a.createdAt)); break;
+      default: list.sort((a,b)=> (b.popular?1:0) - (a.popular?1:0)); break;
+    }
+    return list;
+  }
+  function paginate(list){
+    const total = Math.ceil(list.length / state.perPage) || 1;
+    state.page = Math.min(Math.max(1, state.page), total);
+    const start = (state.page-1)*state.perPage;
+    return { total, page: state.page, items: list.slice(start, start+state.perPage) };
+  }
+  function cardHTML(p){
+    const img = (p.images && p.images[0]) ? p.images[0] : '/images/placeholder.png';
+    return `
+      <article class="bg-slate-900/60 border border-white/10 rounded-2xl overflow-hidden flex flex-col">
+        <img class="w-full h-64 object-contain bg-slate-900" src="${img}" alt="${p.brand} ${p.model} ${p.storage}" loading="lazy">
+        <div class="p-4 flex-1 flex flex-col">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-semibold leading-tight line-clamp-2">${p.brand} ${p.model} ${p.storage}</h3>
+            <span class="text-xs px-2 py-1 rounded-full bg-white/5 border border-white/10">${p.condition}</span>
+          </div>
+          <p class="text-slate-400 text-sm mt-1">Cor: ${p.color}</p>
+          <div class="mt-auto">
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-bold text-lg">${fmt.format(p.price)}</span>
+              <span class="text-xs text-slate-400">★ ${p.rating.toFixed(1)}</span>
+            </div>
+            <div class="mt-3 grid grid-cols-2 gap-2">
+              <button class="px-3 py-2 rounded-xl border border-white/10 hover:bg-white/5" onclick="quickView('${p.id}')">Detalhes</button>
+              <button class="px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 font-semibold" onclick="addToCart('${p.id}')">Adicionar</button>
+            </div>
+          </div>
+        </div>
+      </article>`;
+  }
+  function renderProducts(){
+    const list = filterSortProducts();
+    const { total, page, items } = paginate(list);
+    document.getElementById('pageInfo').textContent = `Página ${page} de ${total}`;
+    grid.innerHTML = items.map(cardHTML).join('') || `<p class='text-slate-400'>Nenhum produto encontrado.</p>`;
+  }
+
+  // ====== Carrinho ======
+  const cartCount = document.getElementById('cartCount');
+  const cartItemsEl = document.getElementById('cartItems');
+  const cartSubtotalEl = document.getElementById('cartSubtotal');
+  const cartDiscountEl = document.getElementById('cartDiscount');
+  const cartTotalEl = document.getElementById('cartTotal');
+
+  function saveCart(){ localStorage.setItem('cart', JSON.stringify(state.cart)); }
+  function addToCart(id){
+    const p = PRODUCTS.find(x=>x.id===id); if(!p) return;
+    const found = state.cart.find(x=>x.id===id);
+    if(found) found.qty += 1; else state.cart.push({ id, qty:1, price:p.price });
+    saveCart(); renderCart(); toggleCart(true);
+  }
+  function removeFromCart(id){ state.cart = state.cart.filter(x=>x.id!==id); saveCart(); renderCart(); }
+  function changeQty(id, delta){ const item = state.cart.find(x=>x.id===id); if(!item) return; item.qty = Math.max(1, item.qty+delta); saveCart(); renderCart(); }
+  function calcTotals(){
+    const subtotal = state.cart.reduce((s,it)=> s + it.qty * (it.price||0), 0);
+    const discount = state.coupon?.type==='percent' ? Math.round(subtotal * (state.coupon.value/100)) : (state.coupon?.type==='fixed' ? state.coupon.value : 0);
+    const total = Math.max(0, subtotal - discount);
+    return { subtotal, discount, total };
+  }
+  function renderCart(){
+    cartCount.textContent = state.cart.reduce((s,it)=>s+it.qty,0);
+    if(state.cart.length===0){ cartItemsEl.innerHTML = `<p class='text-slate-400'>Seu carrinho está vazio.</p>`; }
+    else {
+      cartItemsEl.innerHTML = state.cart.map(it=>{
+        const p = PRODUCTS.find(x=>x.id===it.id) || {};
+        const img = (p.images && p.images[0]) ? p.images[0] : '/images/placeholder.png';
+        return `<div class='flex gap-3 items-center bg-slate-900/50 border border-white/10 rounded-xl p-3'>
+          <img src='${img}' alt='${p.brand} ${p.model}' class='w-16 h-16 object-cover rounded-lg'/>
+          <div class='flex-1'>
+            <div class='font-medium text-sm'>${p.brand} ${p.model} ${p.storage}</div>
+            <div class='text-xs text-slate-400'>${p.color} • ${p.condition}</div>
+            <div class='text-sm mt-1'>${fmt.format(p.price)}</div>
+          </div>
+          <div class='flex items-center gap-2'>
+            <button class='px-2 py-1 rounded border border-white/10' onclick="changeQty('${it.id}', -1)">−</button>
+            <span>${it.qty}</span>
+            <button class='px-2 py-1 rounded border border-white/10' onclick="changeQty('${it.id}', 1)">+</button>
+          </div>
+          <button class='text-slate-400 hover:text-red-400' title='Remover' onclick="removeFromCart('${it.id}')">×</button>
+        </div>`;
+      }).join('');
+    }
+    const { subtotal, discount, total } = calcTotals();
+    cartSubtotalEl.textContent = fmt.format(subtotal);
+    cartDiscountEl.textContent = `− ${fmt.format(discount)}`;
+    cartTotalEl.textContent = fmt.format(total);
+  }
+
+  // ====== Cupom ======
+  const coupons = { 'BEMVINDO10': { type:'percent', value:10 }, 'TULE1000': { type:'fixed', value:1000 } };
+  document.getElementById('applyCouponBtn').addEventListener('click', ()=>{
+    const code = document.getElementById('couponInput').value.trim().toUpperCase();
+    if(!code) return alert('Insira um cupom.');
+    if(coupons[code]){ state.coupon = coupons[code]; alert('Cupom aplicado!'); } else { state.coupon = null; alert('Cupom inválido.'); }
+    renderCart();
+  });
+
+  // ====== Checkout ======
+  const coSummary = document.getElementById('checkoutSummary');
+  const coSubtotal = document.getElementById('coSubtotal');
+  const coShipping = document.getElementById('coShipping');
+  const coDiscount = document.getElementById('coDiscount');
+  const coTotal = document.getElementById('coTotal');
+
+  function estimateShipping(city){
+    if(!city) return STORE.shipping.default;
+    const key = Object.keys(STORE.shipping.cityExtra).find(k => city.toLowerCase().includes(k.toLowerCase()));
+    const extra = key!=null ? STORE.shipping.cityExtra[key] : STORE.shipping.default;
+    return STORE.shipping.base + extra;
+  }
+
+  function openCheckout(){
+    if(state.cart.length===0){ alert('Adicione produtos ao carrinho antes de finalizar.'); return; }
+    updateCheckoutSummary(); toggleCheckout(true);
+  }
+
+  function updateCheckoutSummary(){
+    coSummary.innerHTML = state.cart.map(it=>{
+      const p = PRODUCTS.find(x=>x.id===it.id) || {};
+      return `<div class='flex items-center justify-between gap-2'><span class='text-slate-300'>${p.brand} ${p.model} ${p.storage} × ${it.qty}</span><span>${fmt.format(it.qty*(it.price||0))}</span></div>`
+    }).join('');
+    const { subtotal, discount, total } = calcTotals();
+    coSubtotal.textContent = fmt.format(subtotal);
+    const city = (document.querySelector('[name=city]')?.value||'').trim();
+    const ship = estimateShipping(city);
+    coShipping.textContent = fmt.format(ship);
+    coDiscount.textContent = `− ${fmt.format(discount)}`;
+    coTotal.textContent = fmt.format(Math.max(0, subtotal - discount + ship));
+  }
+
+  document.getElementById('submitOrderBtn').addEventListener('click', ()=>{
+    submitOrder();
+  });
+
+  function submitOrder(){
+    const form = document.getElementById('checkoutForm');
+    if(!form.reportValidity()){ return; }
+    const data = Object.fromEntries(new FormData(form).entries());
+    const { subtotal, discount } = calcTotals();
+    const ship = estimateShipping(data.city||'');
+    const total = Math.max(0, subtotal - discount + ship);
+
+    const itemsText = state.cart.map(it=>{
+      const p = PRODUCTS.find(x=>x.id===it.id) || {};
+      return `• ${p.brand} ${p.model} ${p.storage} (${p.color}) x${it.qty} — ${fmt.format(it.qty*(it.price||0))}`;
+    }).join('%0A');
+
+    const msg = `Ol%C3%A1,+tenho+um+novo+pedido+pelo+site:%0A%0A${encodeURIComponent(itemsText)}%0A%0ASubtotal:+${encodeURIComponent(fmt.format(subtotal))}%0ADesconto:+−${encodeURIComponent(fmt.format(discount))}%0AEntrega+(estimado):+${encodeURIComponent(fmt.format(ship))}%0ATotal:+${encodeURIComponent(fmt.format(total))}%0A%0ACliente:+${encodeURIComponent(data.name)}%0ATelefone:+${encodeURIComponent(data.phone)}%0AEmail:+${encodeURIComponent(data.email||'-')}%0ACidade:+${encodeURIComponent(data.city)}%0AEndere%C3%A7o:+${encodeURIComponent(data.address)}%0APagamento:+${encodeURIComponent(data.payment)}%0AObserva%C3%A7%C3%B5es:+${encodeURIComponent(data.notes||'-')}%0A%0APrazo+de+entrega:+2%E2%80%935+dias.`;
+
+    const waNumber = STORE.whatsapp.replace(/\D/g,'');
+    const waURL = `https://wa.me/${waNumber}?text=${msg}`;
+    window.open(waURL, '_blank');
+
+    const order = { id: 'ORD-'+Date.now(), items: JSON.parse(JSON.stringify(state.cart)), data, totals: { subtotal, discount, ship, total }, createdAt: new Date().toISOString() };
+    const history = JSON.parse(localStorage.getItem('orders')||'[]');
+    history.unshift(order); localStorage.setItem('orders', JSON.stringify(history));
+
+    state.cart = []; saveCart(); renderCart(); toggleCheckout(false); toggleCart(false);
+    alert('Pedido enviado pelo WhatsApp! Vamos falar consigo para confirmar.');
+  }
+
+  // ====== Quick View (modal) ======
+  function quickView(id){
+    const p = PRODUCTS.find(x=>x.id===id); if(!p) return;
+    const detail = `Detalhes:\n\n${p.brand} ${p.model} ${p.storage}\nCor: ${p.color}\nCondição: ${p.condition}\nPreço: ${fmt.format(p.price)}`;
+    alert(detail);
+  }
+
+  // ====== UI Helpers ======
+  function toggleCart(show){
+    const el = document.getElementById('cartDrawer');
+    el.classList.toggle('hidden', !show);
+    document.getElementById('openCartBtn').setAttribute('aria-expanded', show);
+  }
+  function toggleCheckout(show){ document.getElementById('checkoutModal').classList.toggle('hidden', !show); if(show) updateCheckoutSummary(); }
+  function togglePolicy(show){ document.getElementById('policyModal').classList.toggle('hidden', !show); }
+  function openPolicy(type){
+    const title = { terms:'Termos de Serviço', privacy:'Política de Privacidade', returns:'Trocas & Devoluções' }[type]||'Política';
+    const content = {
+      terms: `Ao encomendar, o cliente concorda com a verificação de disponibilidade de stock e prazo de entrega estimado de 2–5 dias. Pagamentos processados via M‑Pesa, eMola, transferência ou cobrança conforme elegibilidade. Garantia válida para defeitos de fabricação por 6 meses, não cobre danos acidentais.`,
+      privacy: `Guardamos apenas os dados necessários para processar a sua encomenda (nome, contacto, endereço). Não partilhamos dados com terceiros sem consentimento. Pode solicitar remoção dos seus dados a qualquer momento.`,
+      returns: `Aceitamos trocas dentro de 7 dias corridos após a entrega se o produto estiver sem sinais de uso e com todos os acessórios. Para defeitos de fabricação dentro de 6 meses, procedemos conforme garantia.`
+    }[type] || '';
+    document.getElementById('policyTitle').textContent = title;
+    document.getElementById('policyContent').innerHTML = `<p>${content}</p>`;
+    togglePolicy(true);
+  }
+
+  // ====== Events ======
+  document.getElementById('openCartBtn').addEventListener('click',()=>toggleCart(true));
+  document.getElementById('searchInput').addEventListener('input', debounce(e=>{ state.query = e.target.value; state.page=1; renderProducts(); }));
+  document.getElementById('brandFilter').addEventListener('change', e=>{ state.brand = e.target.value; state.page=1; renderProducts(); });
+  document.getElementById('storageFilter').addEventListener('change', e=>{ state.storage = e.target.value; state.page=1; renderProducts(); });
+  document.getElementById('sortSelect').addEventListener('change', e=>{ state.sort = e.target.value; state.page=1; renderProducts(); });
+  document.getElementById('prevPage').addEventListener('click', ()=>{ state.page--; renderProducts(); window.scrollIntoView({ behavior:'smooth'}); });
+  document.getElementById('nextPage').addEventListener('click', ()=>{ state.page++; renderProducts(); window.scrollIntoView({ behavior:'smooth'}); });
+  document.getElementById('checkoutBtn').addEventListener('click', openCheckout);
+
+  // checkout form dynamic update
+  document.getElementById('checkoutForm').addEventListener('input', debounce(updateCheckoutSummary, 200));
+
+  // Theme toggle
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', ()=>{ document.documentElement.classList.toggle('dark'); });
+
+  // Init
+  renderProducts(); renderCart();
+  </script>
+</body>
+</html>
